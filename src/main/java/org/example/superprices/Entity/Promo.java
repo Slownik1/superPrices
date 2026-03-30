@@ -98,7 +98,7 @@ public class Promo {
                 ", endStation='" + endStation + '\'' +
                 ", startDate=" + startDate +
                 ", endDate=" + endDate +
-                ", stratHour=" + stratHour +
+                ", stratHour=" + startHour +
                 ", endHour=" + endHour +
                 ", price='" + price + '\'' +
                 '}';
