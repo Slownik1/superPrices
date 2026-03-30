@@ -1,11 +1,14 @@
 package org.example.superprices;
 
+import org.example.superprices.Service.PromoService;
+import org.example.superprices.Entity.Promo;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -16,7 +19,9 @@ import java.util.List;
 public class SuperPricesApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(SuperPricesApplication.class, args);
+        ConfigurableApplicationContext ctx = SpringApplication.run(SuperPricesApplication.class, args);
+
+        PromoService promoService = ctx.getBean(PromoService.class);
 
         WebDriver driver = new ChromeDriver();
         driver.get("https://www.intercity.pl/pl/lowcypromo/");
@@ -87,6 +92,20 @@ public class SuperPricesApplication {
                     System.out.println(result.replace("\n", " "));
 
                     resultList.add(result);
+
+                    // Konwersja do encji Promo i zapis przez PromoService
+                    try {
+                        Promo promo = new Promo();
+                        promo.setStartStation(startCity);
+                        promo.setEndStation(endCity);
+                        promo.setStartDate(dataToSearch);
+                        promo.setEndDate(dataToSearch);
+                        promo.setPrice(price.getText());
+
+                        promoService.save(promo);
+                    } catch (Exception e) {
+                        System.out.println("Failed to save promo: " + e.getMessage());
+                    }
                 }
             }
 
