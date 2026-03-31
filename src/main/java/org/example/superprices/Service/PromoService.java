@@ -16,7 +16,6 @@ public class PromoService {
 
     @Transactional
     public Promo save(Promo promo){
-        System.out.println(promo.toString());
         return promoRepository.save(promo);
     }
 }
