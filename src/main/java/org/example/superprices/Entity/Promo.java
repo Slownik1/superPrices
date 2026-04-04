@@ -18,12 +18,19 @@ public class Promo {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long Id;
 
+    @Column(name = "start_station")
     private String startStation;
+    @Column(name = "end_station")
     private String endStation;
-    private LocalDate startDate;
-    private LocalDate endDate;
-    private LocalTime startHour;
-    private LocalTime endHour;
+    @Column(name = "start_date")
+    private String startDate;
+    @Column(name = "end_date")
+    private String endDate;
+    @Column(name = "start_hour")
+    private String startHour;
+    @Column(name = "end_hour")
+    private String endHour;
+    @Column(name = "price")
     private String price;
 
     public Long getId() {
@@ -50,35 +57,35 @@ public class Promo {
         this.endStation = endStation;
     }
 
-    public LocalDate getStartDate() {
+    public String getStartDate() {
         return startDate;
     }
 
-    public void setStartDate(LocalDate startDate) {
+    public void setStartDate(String startDate) {
         this.startDate = startDate;
     }
 
-    public LocalDate getEndDate() {
+    public String getEndDate() {
         return endDate;
     }
 
-    public void setEndDate(LocalDate endDate) {
+    public void setEndDate(String endDate) {
         this.endDate = endDate;
     }
 
-    public LocalTime getStartHour() {
+    public String getStartHour() {
         return startHour;
     }
 
-    public void setStartHour(LocalTime startHour) {
+    public void setStartHour(String startHour) {
         this.startHour = startHour;
     }
 
-    public LocalTime getEndHour() {
+    public String getEndHour() {
         return endHour;
     }
 
-    public void setEndHour(LocalTime endHour) {
+    public void setEndHour(String endHour) {
         this.endHour = endHour;
     }
 
@@ -88,6 +95,10 @@ public class Promo {
 
     public void setPrice(String price) {
         this.price = price;
+    }
+
+
+    public Promo() {
     }
 
     @Override

@@ -12,9 +12,7 @@ import org.springframework.stereotype.Component;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 @Component
@@ -26,7 +24,6 @@ public class Scrapper {
         this.promoService = promoService;
     }
 
-    @Scheduled(cron = "${scraper.cron}")
     public void scrappData(String startStation, String endStation, int numbersOfDayToCheck) {
 
         WebDriver driver = new ChromeDriver();
@@ -106,10 +103,10 @@ public class Scrapper {
                             Promo promo = new Promo();
                             promo.setStartStation(startCity);
                             promo.setEndStation(endCity);
-                            promo.setStartHour(LocalTime.parse(start[0]));
-                            promo.setStartDate(LocalDate.parse(start[1]));
-                            promo.setEndHour(LocalTime.parse(end[0]));
-                            promo.setEndDate(LocalDate.parse(end[1]));
+                            promo.setStartHour(start[0]);
+                            promo.setStartDate(start[1]);
+                            promo.setEndHour(end[0]);
+                            promo.setEndDate(end[1]);
                             promo.setPrice(priceText);
 
                             promosToSave.add(promo);

@@ -1,7 +1,16 @@
 package org.example.superprices.Repository;
 
+import org.example.superprices.DTO.PromoPOJO;
 import org.example.superprices.Entity.Promo;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import java.util.List;
 
 public interface PromoRepository extends JpaRepository<Promo, Long> {
+
+    @Query(value = "SELECT p.id, p.end_station, p.start_station, p.start_date, p.end_date, p.price FROM Promo p WHERE CAST(REPLACE(p.price, ' zł', '') AS DECIMAL) < 20 AND p.start_hour <10 OR (p.start_hour>15 AND p.start_hour <17)",
+            nativeQuery = true )
+    List<PromoPOJO> findBestPromoForFuture();
+
 }
