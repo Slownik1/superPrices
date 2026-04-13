@@ -1,6 +1,5 @@
-FROM alpine:latest
+FROM eclipse-temurin
+WORKDIR /app
+COPY target/*.jar app.jar
 
-RUN apk add --no-cache sqlite
-
-WORKDIR /sqlite-data
-CMD ["sqlite3", "/data/mydb.db"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

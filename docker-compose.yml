@@ -1,11 +1,22 @@
 version: "3.8"
 
 services:
-  sqlite:
-    image: alpine
-    container_name: sqlite
+  app:
+    build: .
+    container_name: spring-app
+    ports:
+      - "8080:8080"
     volumes:
-      - ./sqlite-data:/src/test/data
-    stdin_open: true
-    tty: true
-    command: sh -c "apk add --no-cache sqlite && sqlite3 /data/mydb.db"
+      - ./sqlite-data:/data
+    depends_on:
+      - selenium
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/data/mydb.db
+
+  selenium:
+      image: selenium/standalone-chrome:4.18.1
+      shm_size: 1gb
+      container_name: selenium
+      ports:
+        - "4445:4444"
+        - "7901:7900"

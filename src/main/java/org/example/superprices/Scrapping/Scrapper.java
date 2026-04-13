@@ -3,15 +3,16 @@ package org.example.superprices.Scrapping;
 import org.example.superprices.Entity.Promo;
 import org.example.superprices.Service.PromoService;
 import org.openqa.selenium.*;
-import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.time.Duration;
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,7 +27,20 @@ public class Scrapper {
 
     public void scrappData(String startStation, String endStation, int numbersOfDayToCheck) {
 
-        WebDriver driver = new ChromeDriver();
+        URL url = null;
+        try {
+            url = new URL("http://selenium:4444/wd/hub");
+        } catch (MalformedURLException e) {
+            throw new RuntimeException(e);
+        }
+
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--window-size=1920,1080");
+
+        WebDriver driver = new RemoteWebDriver(url, options);
 
         try {
             driver.get("https://www.intercity.pl/pl/lowcypromo/");
@@ -37,14 +51,16 @@ public class Scrapper {
 
             driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
 
-            driver.findElement(By.id("stname-0")).sendKeys(startStation);
+            WebElement fromStationField =  driver.findElement(By.id("stname-0"));
+            fromStationField.sendKeys(startStation);
 
-            List<WebElement> fromStationList = driver.findElements(By.xpath("/html/body/div[3]/div/header/div[2]/div/div/div/div[1]/div/form/div/div[1]/div/div/ul/li[1]/a"));
-            fromStationList.get(0).click();
+            fromStationField.sendKeys(Keys.ARROW_DOWN);
+            fromStationField.sendKeys(Keys.ENTER);
 
-            driver.findElement(By.id("stname-1")).sendKeys(endStation);
-            List<WebElement> toStationList = driver.findElements(By.xpath("/html/body/div[3]/div/header/div[2]/div/div/div/div[1]/div/form/div/div[2]/div/ul/li[1]/a"));
-            toStationList.get(0).click();
+            WebElement toStationField = driver.findElement(By.id("stname-1"));
+            toStationField.sendKeys(endStation);
+            toStationField.sendKeys(Keys.ARROW_DOWN);
+            toStationField.sendKeys(Keys.ENTER);
 
             LocalDate today = LocalDate.now();
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
@@ -65,7 +81,7 @@ public class Scrapper {
                         dataToSearch.toString()
                 );
 
-                WebElement searchButton = driver.findElement(By.xpath("/html/body/div[3]/div/header/div[2]/div/div/div/div[3]/div/button"));
+                WebElement searchButton = driver.findElement(By.xpath("//button[contains(text(), 'Wyszukaj')] | //div[contains(@class, 'button') and contains(text(), 'Wyszukaj')]"));
                 ((JavascriptExecutor) driver).executeScript("arguments[0].click();", searchButton);
 
                 try {
