@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface PromoRepository extends JpaRepository<Promo, Long> {
 
-    @Query(value = "SELECT p.id, p.end_station, p.start_station, p.start_date, p.end_date, p.price FROM Promo p WHERE CAST(REPLACE(p.price, ' zł', '') AS DECIMAL) < 20 AND p.start_hour <10 OR (p.start_hour>15 AND p.start_hour <17)",
+    @Query(value = "SELECT p.id, p.end_station, p.start_station, p.start_date, p.end_date, p.price FROM Promo p WHERE CAST(REPLACE(p.price, ' zł', '') AS DECIMAL) < 20 AND p.start_hour <10 OR (p.start_hour>15 AND p.start_hour <17) ORDER BY p.start_date",
             nativeQuery = true )
     List<PromoPOJO> findBestPromoForFuture();
 

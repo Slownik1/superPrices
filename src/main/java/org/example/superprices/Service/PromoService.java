@@ -24,6 +24,6 @@ public class PromoService {
 
     public void bestPromos(){
         List<PromoPOJO> promoList = promoRepository.findBestPromoForFuture();
-        promoList.stream().forEach(System.out::println);
+        promoList.forEach(System.out::println);
     }
 }
