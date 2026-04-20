@@ -1,7 +1,7 @@
-package org.example.superprices.Scrapping;
+package org.example.superprices.scrapping;
 
-import org.example.superprices.Entity.Promo;
-import org.example.superprices.Service.PromoService;
+import org.example.superprices.entity.Promo;
+import org.example.superprices.service.PromoService;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;

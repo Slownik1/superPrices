@@ -1,12 +1,33 @@
-package org.example.superprices.DTO;
+package org.example.superprices.entity;
 
+import jakarta.persistence.*;
 
-public class PromoPOJO {
+@Entity
+@Table(
+    name = "promo",
+    uniqueConstraints = @UniqueConstraint(
+        columnNames = {"startStation", "endStation", "startDate"}
+    )
+)
+public class Promo {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long Id;
+
+    @Column(name = "start_station")
     private String startStation;
+    @Column(name = "end_station")
     private String endStation;
+    @Column(name = "start_date")
     private String startDate;
+    @Column(name = "end_date")
     private String endDate;
+    @Column(name = "start_hour")
+    private String startHour;
+    @Column(name = "end_hour")
+    private String endHour;
+    @Column(name = "price")
     private String price;
 
     public Long getId() {
@@ -49,6 +70,22 @@ public class PromoPOJO {
         this.endDate = endDate;
     }
 
+    public String getStartHour() {
+        return startHour;
+    }
+
+    public void setStartHour(String startHour) {
+        this.startHour = startHour;
+    }
+
+    public String getEndHour() {
+        return endHour;
+    }
+
+    public void setEndHour(String endHour) {
+        this.endHour = endHour;
+    }
+
     public String getPrice() {
         return price;
     }
@@ -57,29 +94,21 @@ public class PromoPOJO {
         this.price = price;
     }
 
-    public PromoPOJO() {
-    }
 
-    public PromoPOJO(Long id, String startStation, String endStation, String startDate, String endDate, String price) {
-        Id = id;
-        this.startStation = startStation;
-        this.endStation = endStation;
-        this.startDate = startDate;
-        this.endDate = endDate;
-        this.price = price;
+    public Promo() {
     }
 
     @Override
     public String toString() {
-        return "PromoPOJO{" +
+        return "Promo{" +
                 "Id=" + Id +
                 ", startStation='" + startStation + '\'' +
                 ", endStation='" + endStation + '\'' +
-                ", startDate='" + startDate + '\'' +
-                ", endDate='" + endDate + '\'' +
+                ", startDate=" + startDate +
+                ", endDate=" + endDate +
+                ", stratHour=" + startHour +
+                ", endHour=" + endHour +
                 ", price='" + price + '\'' +
                 '}';
     }
 }
-
-

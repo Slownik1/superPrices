@@ -1,37 +1,15 @@
-package org.example.superprices.Entity;
+package org.example.superprices.dto;
 
-import jakarta.persistence.*;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-
-@Entity
-@Table(
-    name = "promo",
-    uniqueConstraints = @UniqueConstraint(
-        columnNames = {"startStation", "endStation", "startDate"}
-    )
-)
-public class Promo {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+public class PromoPOJO {
     private Long Id;
-
-    @Column(name = "start_station")
     private String startStation;
-    @Column(name = "end_station")
     private String endStation;
-    @Column(name = "start_date")
     private String startDate;
-    @Column(name = "end_date")
     private String endDate;
-    @Column(name = "start_hour")
-    private String startHour;
-    @Column(name = "end_hour")
-    private String endHour;
-    @Column(name = "price")
     private String price;
+    private String startHour;
+    private String endHour;
 
     public Long getId() {
         return Id;
@@ -73,6 +51,14 @@ public class Promo {
         this.endDate = endDate;
     }
 
+    public String getPrice() {
+        return price;
+    }
+
+    public void setPrice(String price) {
+        this.price = price;
+    }
+
     public String getStartHour() {
         return startHour;
     }
@@ -89,29 +75,28 @@ public class Promo {
         this.endHour = endHour;
     }
 
-    public String getPrice() {
-        return price;
+    public PromoPOJO() {
     }
 
-    public void setPrice(String price) {
+    public PromoPOJO(Long id, String startStation, String endStation, String startDate, String endDate, String price, String startHour, String endHour) {
+        Id = id;
+        this.startStation = startStation;
+        this.endStation = endStation;
+        this.startDate = startDate;
+        this.endDate = endDate;
         this.price = price;
-    }
-
-
-    public Promo() {
+        this.startHour = startHour;
+        this.endHour = endHour;
     }
 
     @Override
     public String toString() {
-        return "Promo{" +
-                "Id=" + Id +
-                ", startStation='" + startStation + '\'' +
-                ", endStation='" + endStation + '\'' +
-                ", startDate=" + startDate +
-                ", endDate=" + endDate +
-                ", stratHour=" + startHour +
-                ", endHour=" + endHour +
-                ", price='" + price + '\'' +
-                '}';
+        return  "<ul>"+" Dzień: "+ startDate+ " " +startStation +
+                "("+startHour+")" +
+                " - " + endStation +
+                "(" + endHour + ")" +
+                " " + price + "</ul>";
     }
 }
+
+
