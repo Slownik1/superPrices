@@ -54,11 +54,23 @@ public class Scrapper {
             WebElement fromStationField =  driver.findElement(By.id("stname-0"));
             fromStationField.sendKeys(startStation);
 
+            try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+
             fromStationField.sendKeys(Keys.ARROW_DOWN);
             fromStationField.sendKeys(Keys.ENTER);
 
             WebElement toStationField = driver.findElement(By.id("stname-1"));
             toStationField.sendKeys(endStation);
+
+             try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
             toStationField.sendKeys(Keys.ARROW_DOWN);
             toStationField.sendKeys(Keys.ENTER);
 

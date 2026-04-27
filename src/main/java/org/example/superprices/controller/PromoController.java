@@ -5,6 +5,7 @@ import org.example.superprices.email.EmailSender;
 import org.example.superprices.scrapping.Scrapper;
 import org.example.superprices.service.PromoService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,11 +24,12 @@ public class PromoController {
 
     @GetMapping("/superPromo")
     @ResponseBody
-    public String scrapPromos() {
+    public String scrapPromos(@RequestParam(name = "startStation") String startStation,
+                              @RequestParam(name = "endStation") String endStation,
+                              @RequestParam(name = "numberOfDays") Integer numberOfDays) {
 
-
-        scrapper.scrappData("Katowice (dowolna stacja)", "Wodzisław Śląski", 3);
-        scrapper.scrappData("Wodzisław Śląski", "Katowice (dowolna stacja)", 3);
+        scrapper.scrappData(startStation, endStation, numberOfDays);
+        scrapper.scrappData(endStation, startStation, numberOfDays);
 
 
         try {

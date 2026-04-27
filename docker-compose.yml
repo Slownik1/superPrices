@@ -5,7 +5,7 @@ services:
     build: .
     container_name: spring-app
     ports:
-      - "8081:8080"
+      - "8080:8080"
     volumes:
       - ./sqlite-data:/data
     environment:
